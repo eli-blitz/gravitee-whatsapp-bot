@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>בדיקת בוט וואטסאפ CRM</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">ממשק בדיקה מקומי</p>
+          <h1>בדיקת בוט וואטסאפ CRM</h1>
+          <p class="lede">
+            שלחו הודעות נכנסות, בדקו סטטוסים, וצפו בתהליך המסמכים והחתימה ישירות מהדפדפן.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="tour-start" class="ghost">סיור מודרך</button>
+          <button id="refresh-all" class="ghost">רענון נתונים</button>
+        </div>
+      </header>
+
+      <div id="global-loader" class="loader-banner hidden" aria-live="polite">
+        <span class="loader-spinner" aria-hidden="true"></span>
+        <span id="global-loader-text">ממתין לתשובת הבוט...</span>
+      </div>
+
+      <main class="grid">
+        <section class="panel" data-tour="message-form">
+          <h2>שליחת הודעת לקוח</h2>
+          <form id="message-form" class="stack">
+            <div class="inline-actions">
+              <button id="new-customer" type="button" class="ghost">לקוח בדיקה חדש</button>
+              <span class="helper-text">יוצר טלפון חדש כדי לפתוח שיחה חדשה ונקייה</span>
+            </div>
+            <label>
+              טלפון
+              <input id="phone" name="phone" type="text" value="+972501234567" required />
+            </label>
+            <label>
+              שם לקוח
+              <input id="profileName" name="profileName" type="text" value="לקוח לבדיקה" />
+            </label>
+            <label>
+              הודעה
+              <textarea id="message" name="message" rows="4" required>שלום, אני רוצה לבדוק אם מגיע לי החזר מס</textarea>
+            </label>
+            <button id="message-submit" type="submit">שליחת הודעה נכנסת</button>
+          </form>
+          <pre id="message-result" class="result"></pre>
+        </section>
+
+        <section class="panel" data-tour="seed-form">
+          <h2>יצירת רשומת CRM</h2>
+          <form id="seed-form" class="stack">
+            <label>
+              טלפון
+              <input id="seed-phone" type="text" value="+972509999999" required />
+            </label>
+            <label>
+              שם מלא
+              <input id="seed-name" type="text" value="לקוח קיים" />
+            </label>
+            <label>
+              סוג רשומה
+              <select id="seed-type">
+                <option value="customer">לקוח</option>
+                <option value="lead">ליד</option>
+              </select>
+            </label>
+            <button type="submit">יצירת רשומת CRM</button>
+          </form>
+          <pre id="seed-result" class="result"></pre>
+        </section>
+
+        <section class="panel tall" data-tour="conversations">
+          <div class="panel-header">
+            <h2>שיחות</h2>
+            <span id="conversation-count" class="meta"></span>
+          </div>
+          <div id="conversation-list" class="conversation-list"></div>
+        </section>
+
+        <section class="panel tall" data-tour="selected-conversation">
+          <div class="panel-header">
+            <h2>שיחה נבחרת</h2>
+            <span id="selected-conversation-label" class="meta">לא נבחרה שיחה</span>
+          </div>
+          <div id="selected-conversation" class="meta-block"></div>
+          <div class="action-row">
+            <button id="documents-btn" disabled>סימון מסמכים שהתקבלו</button>
+            <button id="signature-btn" disabled>סימון חתימה שהושלמה</button>
+            <button id="handoff-btn" class="ghost" disabled>העברה לנציג</button>
+          </div>
+          <label class="compact">
+            שמות קבצים
+            <input id="document-files" type="text" value="תז.pdf,טופס106.pdf" />
+          </label>
+          <label class="compact">
+            מזהה חתימה
+            <input id="signature-reference" type="text" value="SIG-LOCAL-001" />
+          </label>
+          <label class="compact">
+            נציג מטפל
+            <input id="human-owner" type="text" value="נציג-בדיקה" />
+          </label>
+          <h3>הודעות</h3>
+          <div id="message-thread" class="thread"></div>
+          <pre id="conversation-action-result" class="result"></pre>
+        </section>
+
+        <section class="panel" data-tour="crm-records">
+          <div class="panel-header">
+            <h2>רשומות CRM</h2>
+            <span id="crm-count" class="meta"></span>
+          </div>
+          <div id="crm-records" class="simple-list"></div>
+        </section>
+
+        <section class="panel" data-tour="summaries">
+          <div class="panel-header">
+            <h2>סיכומים</h2>
+            <button id="summary-btn" class="ghost">הרצת סיכום יומי</button>
+          </div>
+          <pre id="summary-result" class="result"></pre>
+          <div id="summaries" class="simple-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="tour-overlay" class="tour-overlay hidden" aria-hidden="true">
+      <div id="tour-card" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+        <p id="tour-step" class="tour-step"></p>
+        <h2 id="tour-title"></h2>
+        <p id="tour-body" class="tour-body"></p>
+        <div class="tour-actions">
+          <button id="tour-skip" class="ghost">סיום</button>
+          <div class="tour-nav">
+            <button id="tour-prev" class="ghost">הקודם</button>
+            <button id="tour-next">הבא</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+  </html>

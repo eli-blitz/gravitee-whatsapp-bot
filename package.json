@@ -1,0 +1,27 @@
+{
+  "name": "whatsapp-crm-bot-spec",
+  "version": "1.0.0",
+  "description": "MVP WhatsApp CRM bot service built from the product spec",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "regression": "tsx src/scripts/runRegression.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "libphonenumber-js": "^1.12.6",
+    "openai": "^5.20.0",
+    "uuid": "^11.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.6.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
