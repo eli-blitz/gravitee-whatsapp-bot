@@ -138,6 +138,12 @@ h3 {
   grid-column: span 6;
 }
 
+[data-tour="conversations"] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .panel-header {
   display: flex;
   justify-content: space-between;
@@ -271,6 +277,14 @@ button:disabled {
 .thread {
   display: grid;
   gap: 12px;
+}
+
+.conversation-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: min(72vh, 960px);
+  overflow-y: auto;
+  padding-inline-end: 6px;
 }
 
 .conversation-card,
