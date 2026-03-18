@@ -282,7 +282,8 @@ button:disabled {
 .conversation-list {
   flex: 1 1 auto;
   min-height: 0;
-  max-height: min(72vh, 960px);
+  height: calc(100vh - 240px);
+  max-height: none;
   overflow-y: auto;
   padding-inline-end: 6px;
 }
@@ -422,6 +423,11 @@ button:disabled {
   .panel,
   .panel.tall {
     grid-column: span 12;
+  }
+
+  .conversation-list {
+    height: auto;
+    max-height: min(72vh, 960px);
   }
 
   .hero {
